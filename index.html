@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Lector QR</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-icon">📱</div>
+            <h1>Lector QR</h1>
+            <p class="subtitle">Escanea códigos QR desde cualquier imagen</p>
+        </div>
+        
+        <div class="upload-area" id="uploadArea">
+            <span class="upload-icon">📋</span>
+            <div class="upload-text">Toca para seleccionar imagen</div>
+            <div class="upload-hint">O pega una imagen con Ctrl+V / Cmd+V</div>
+        </div>
+        
+        <input type="file" id="fileInput" accept="image/*">
+        
+        <div class="preview-container" id="previewContainer">
+            <img id="previewImage" alt="Vista previa">
+            <button class="remove-btn" id="removeBtn" title="Quitar imagen">✕</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <div class="loading-text">Escaneando código QR...</div>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <span class="result-icon" id="resultIcon"></span>
+            <div class="result-label">Contenido del código</div>
+            <div class="result-value" id="resultValue"></div>
+        </div>
+        
+        <button class="btn" id="scanBtn" style="display: none;">Escanear imagen</button>
+        
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🔒</span>
+                <span>100% Privado</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⌨️</span>
+                <span>Ctrl+V para pegar</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">☁️</span>
+                <span>Sin internet</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="lib/jsQR.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
